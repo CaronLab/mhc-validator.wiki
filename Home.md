@@ -22,7 +22,7 @@ Now that we have understood how mhc-validator works on a high level, let's provi
 
 Let's get started:
 1. Gather raw immunopeptidomic files in the form of .raw, .mgf, .mzxml or .mzml files. For the comet search, best is to use .mgf as input files.
-2. If you don't have the mass spectrometry files in the form of .mgf files, you can convert them [using ms conert from proteowizard](https://proteowizard.sourceforge.io/download.html). To be able to convert vendor files, you must use the wine/docker version. This can be done by creating a simple shell script using the below example code and executing it in the folder where your files are present. The example is based on us having .raw files from the mass spectrometer acquisition and we are converting them to .mgf for usage with comet search engine.
+2. If you don't have the mass spectrometry files in the form of .mgf files, you can convert them [using ms convert from proteowizard](https://proteowizard.sourceforge.io/download.html). To be able to convert vendor files, you must use the wine/docker version. This can be done by creating a simple shell script using the below example code and executing it in the folder where your files are present. The example is based on us having .raw files from the mass spectrometer acquisition and we are converting them to .mgf for usage with comet search engine.
 The shell script should look as follows (The path has to be adjusted for your system, it can be downloaded [here](https://github.com/CaronLab/mhc-validator/tree/master/pipeline_setup) as 'msconvert.sh'):
 
 

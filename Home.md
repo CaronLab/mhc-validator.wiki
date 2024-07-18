@@ -40,11 +40,11 @@ This should download msconvert and then convert your .raw files to .mgf files th
 
 
 `#!/bin/bash`
-`COMET="./comet.linux.exe"`
-`PARAMS="./immunopeptidomics_example_comet.params"`
-`DIRECTORY="."`
-`FASTA="./FASTA_FILE_NAME.fasta"`
-`$COMET -P$PARAMS -D$FASTA "$DIRECTORY"/*.mgf`
+COMET="./comet.linux.exe"
+PARAMS="./immunopeptidomics_example_comet.params"
+DIRECTORY="."
+FASTA="./FASTA_FILE_NAME.fasta"
+$COMET -P$PARAMS -D$FASTA "$DIRECTORY"/*.mgf`
 
 
 8. Wait and you will see that .pin files (percolator input files have been created in your folder).

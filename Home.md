@@ -15,3 +15,11 @@ The base algorithm is based on learning from the search engine results only (ter
 
 4. You can now use these peptides for further analysis. 
 
+
+### Setting up a pipeline with mhc-validator
+
+Now that we have understood how mhc-validator works on a high level, let's provide some more information for setting up a pipeline in which mhc-validator is used. If you already have your own pipeline and know how to work with mass spectrometry data, it is easiest to just install mhc-validator and set it up as [described in the readme file](https://github.com/CaronLab/mhc-validator).
+
+Let's get started:
+1. Gather raw immunopeptidomic files in the form of .raw, .mgf, .mzxml or .mzml files.
+

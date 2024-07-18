@@ -51,5 +51,5 @@ $COMET -P$PARAMS -D$FASTA "$DIRECTORY"/*.mgf
 
 8. Wait and you will see that .pin files (percolator input files have been created in your folder).
 9. Use the .pin files as input files for mhc-validator. 
-10. Install mhc-validator and dependancies and run the software on the .pin files as described here.
+10. Install mhc-validator and dependancies and run the software on the .pin files as [described here](https://github.com/CaronLab/mhc-validator).
 11. Enjoy the results, hopefully you have some nice data now. 

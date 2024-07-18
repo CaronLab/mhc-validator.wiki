@@ -36,7 +36,7 @@ This should download msconvert and then convert your .raw files to .mgf files th
 
 3. Download [comet here](https://github.com/UWPR/Comet/releases/tag/v2024.01.1) (choose the comet.linux.exe)
 4. Create/download your taxonomy specific fasta file from for example the uniprot database (www.uniprot.org)
-5. Download the comet parameters file ['immunopeptides_example_comet.params'](https://github.com/CaronLab/mhc-validator/tree/master/pipeline_setup) and adjust the path to your fasta file (ANd other paramets if needed, the provided paramers are what we use with immunopeptidomics orbitrap mass spectrometry data)
+5. Download the comet parameters file ['immunopeptides_example_comet.params'](https://github.com/CaronLab/mhc-validator/tree/master/pipeline_setup) and adjust the path to your fasta file (And other paramets if needed, the provided paramers are what we use with immunopeptidomics orbitrap mass spectrometry data)
 6. Put all your .mgf files, the fasta file and the comet.linux.exe executable in the folder where you want to perform the search
 7. Run comet using another simple shell script where you have to simply adjust the fasta file name, you can download it here as [run_comet.sh](https://github.com/CaronLab/mhc-validator/tree/master/pipeline_setup) and place it in your search folder:
 
@@ -49,7 +49,7 @@ FASTA="./FASTA_FILE_NAME.fasta"
 $COMET -P$PARAMS -D$FASTA "$DIRECTORY"/*.mgf
 ```
 
-8. Wait and you will see that .pin files (percolator input files have been created in your folder).
+8. Wait for the comet search to finish and you will see that .pin files (percolator input files) have been created in your folder.
 9. Use the .pin files as input files for mhc-validator. 
 10. Install mhc-validator and dependancies and run the software on the .pin files as [described here](https://github.com/CaronLab/mhc-validator).
 11. Enjoy the results, hopefully you have some nice data now. 

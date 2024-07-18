@@ -26,8 +26,8 @@ Let's get started:
 The shell script should look as follows (The path has to be adjusted for your system, it can be downloaded [here](https://github.com/CaronLab/mhc-validator/tree/master/pipeline_setup) as 'msconvert.sh'):
 
 
-``#!/bin/bash``
-``sudo docker run -it --rm -v /home/USER/FOLDER/TO_YOUR_RAW_FILES:/data proteowizard/pwiz-skyline-i-agree-to-the-vendor-licenses wine msconvert --filter "peakPicking true 1-2" /data/*.raw --mgf``
+```#!/bin/bash
+sudo docker run -it --rm -v /home/USER/FOLDER/TO_YOUR_RAW_FILES:/data proteowizard/pwiz-skyline-i-agree-to-the-vendor-licenses wine msconvert --filter "peakPicking true 1-2" /data/*.raw --mgf```
 
 
 This should download msconvert and then convert your .raw files to .mgf files that you can search with comet in the next step.

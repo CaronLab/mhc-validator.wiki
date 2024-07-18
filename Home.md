@@ -18,8 +18,20 @@ The base algorithm is based on learning from the search engine results only (ter
 
 ### Setting up a pipeline with mhc-validator
 
-Now that we have understood how mhc-validator works on a high level, let's provide some more information for setting up a pipeline in which mhc-validator is used. If you already have your own pipeline and know how to work with mass spectrometry data, it is easiest to just install mhc-validator and set it up as [described in the readme file](https://github.com/CaronLab/mhc-validator).
+Now that we have understood how mhc-validator works on a high level, let's provide some more information for setting up a pipeline in which mhc-validator is used. If you already have your own pipeline and know how to work with mass spectrometry data, it is easiest to just install mhc-validator and set it up as [described in the readme file](https://github.com/CaronLab/mhc-validator). **All analysis is described for a linux user as many tools don't work on windows or mac. **
 
 Let's get started:
-1. Gather raw immunopeptidomic files in the form of .raw, .mgf, .mzxml or .mzml files.
+1. Gather raw immunopeptidomic files in the form of .raw, .mgf, .mzxml or .mzml files. For the comet search, best is to use .mgf as input files.
+2. If you don't have the mass spectrometry files in the form of .mgf files, you can convert them [using ms conert from proteowizard](https://proteowizard.sourceforge.io/download.html). To be able to convert vendor files, you must use the wine/docker version. This can be done by creating a simple shell script using the below example code and executing it in the folder where your files are present. The example is based on us having .raw files from the mass spectrometer acquisition and we are converting them to .mgf for usage with comet search engine.
+The shell script should look as follows (The path has to be adjusted for your system, it can be downloaded [here](https://github.com/CaronLab/mhc-validator/tree/master/pipeline_setup) as 'msconvert.sh'):
+##
+#!/bin/bash
+sudo docker run -it --rm -v /home/USER/FOLDER/TO_YOUR_RAW_FILES:/data proteowizard/pwiz-skyline-i-agree-to-the-vendor-licenses wine msconvert --filter "peakPicking true 1-2" /data/*.raw --mgf
+##
+This should download msconvert and then convert your .raw files to .mgf files that you can search with comet in the next step.
+3. Download [comet here](https://github.com/UWPR/Comet/releases/tag/v2024.01.1) (choose the comet.linux.exe)
+4. Create/download your taxonomy specific fasta file from for example the uniprot database (www.uniprot.org)
+5. 
+
+
 

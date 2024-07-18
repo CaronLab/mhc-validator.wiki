@@ -39,7 +39,7 @@ This should download msconvert and then convert your .raw files to .mgf files th
 7. Run comet using another simple shell script where you have to simply adjust the fasta file name, you can download it here as [run_comet.sh](https://github.com/CaronLab/mhc-validator/tree/master/pipeline_setup) and place it in your search folder:
 
 
-`#!/bin/bash`
+`#!/bin/bash
 COMET="./comet.linux.exe"
 PARAMS="./immunopeptidomics_example_comet.params"
 DIRECTORY="."

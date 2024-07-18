@@ -25,10 +25,10 @@ Let's get started:
 2. If you don't have the mass spectrometry files in the form of .mgf files, you can convert them [using ms conert from proteowizard](https://proteowizard.sourceforge.io/download.html). To be able to convert vendor files, you must use the wine/docker version. This can be done by creating a simple shell script using the below example code and executing it in the folder where your files are present. The example is based on us having .raw files from the mass spectrometer acquisition and we are converting them to .mgf for usage with comet search engine.
 The shell script should look as follows (The path has to be adjusted for your system, it can be downloaded [here](https://github.com/CaronLab/mhc-validator/tree/master/pipeline_setup) as 'msconvert.sh'):
 
-'''
-#!/bin/bash
-sudo docker run -it --rm -v /home/USER/FOLDER/TO_YOUR_RAW_FILES:/data proteowizard/pwiz-skyline-i-agree-to-the-vendor-licenses wine msconvert --filter "peakPicking true 1-2" /data/*.raw --mgf
-'''
+
+``#!/bin/bash``
+``sudo docker run -it --rm -v /home/USER/FOLDER/TO_YOUR_RAW_FILES:/data proteowizard/pwiz-skyline-i-agree-to-the-vendor-licenses wine msconvert --filter "peakPicking true 1-2" /data/*.raw --mgf``
+
 
 This should download msconvert and then convert your .raw files to .mgf files that you can search with comet in the next step.
 
@@ -38,14 +38,14 @@ This should download msconvert and then convert your .raw files to .mgf files th
 6. Put all your .mgf files, the fasta file and the comet.linux.exe executable in the folder where you want to perform the search
 7. Run comet using another simple shell script where you have to simply adjust the fasta file name, you can download it here as [run_comet.sh](https://github.com/CaronLab/mhc-validator/tree/master/pipeline_setup) and place it in your search folder:
 
-'''
-#!/bin/bash
-COMET="./comet.linux.exe"
-PARAMS="./immunopeptidomics_example_comet.params"
-DIRECTORY="."
-FASTA="./FASTA_FILE_NAME.fasta"
-$COMET -P$PARAMS -D$FASTA "$DIRECTORY"/*.mgf
-'''
+
+`#!/bin/bash`
+`COMET="./comet.linux.exe"`
+`PARAMS="./immunopeptidomics_example_comet.params"`
+`DIRECTORY="."`
+`FASTA="./FASTA_FILE_NAME.fasta"`
+`$COMET -P$PARAMS -D$FASTA "$DIRECTORY"/*.mgf`
+
 
 8. Wait and you will see that .pin files (percolator input files have been created in your folder).
 9. Use the .pin files as input files for mhc-validator. 

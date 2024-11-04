@@ -60,9 +60,9 @@ This feature is not part of the original publication but has been added due to f
 Prosit are added with the help of the Koina platform (https://koina.proteomicsdb.org/docs#post-/Prosit_2019_irt/infer) which can access the Prosit retention time prediction model (see: Prosit: proteome-wide prediction of peptide tandem mass spectra by deep learning.
 Gessulat, S., Schmidt, T., Zolg, D.P. et al. , Nat Methods 16, 509–518 (2019). https://doi.org/10.1038/s41592-019-0426-7).
 
-MHC-validator compares these predicted retention times to the observed retention times and calculates an estimated retention time error. This retention time error, or delta RT, is then added to the MHC-validator feature matrix to increase the rescoring performance of the MHC-validator model.
+MHC-validator compares these predicted retention times to the observed retention times and calculates an estimated retention time error. This retention time error, or delta RT, is then added to the MHC-validator feature matrix to increase the rescoring performance of the MHC-validator model:
 
-As can be seen below, the above mentioned, delta RT is a good discriminator between decoy and target hits:
+As can be seen below, the above mentioned delta RT is a good discriminator between decoy and target hits:
 ![histogram_rts](https://github.com/user-attachments/assets/e08017b1-9086-4858-a915-6981a15c0567)
 
 And in addition when plotting observed and predicted retention times of all observed peptide spectrum matches (PSMs) in a file, the PSMs that were identified at 1% FDR using the basic MHC-validator model correlate well, as expected:
@@ -70,9 +70,10 @@ And in addition when plotting observed and predicted retention times of all obse
 ![rts_scatter](https://github.com/user-attachments/assets/4938afb0-f1c1-48d6-a662-596d112a5c20)
 
 
-Hence using rention time predictions from Prosit can be used to increase the performance of MHC-validator. The performance increase by adding rention times to the MHC-validator model is in particular useful when the alleles in the sample are not known and only the basic MHC-validator model (NN+PE) can be used. The performance increase using RT can be seen in the ROC curves depicted below:
+Hence using retention time (RT) predictions from Prosit can be used to increase the performance of MHC-validator. The performance increase by adding retention time errors to the MHC-validator model is in particular useful when the alleles in the sample are not known and only the basic MHC-validator model (NN+PE) can be used. The respective performance increase using the RT feature can be seen in the ROC curves depicted below:
 
 ![rt_rocs](https://github.com/user-attachments/assets/c7770bb0-7612-4315-9c0e-47790cdc67e3)
+
 (X-axis is the FDR, y-axis are PSMs)
 
 How to use this function is explained on the readme page. Please not that this function is not part of our original publication. If you need some support of it or have comments, please reach out to us. 

@@ -76,5 +76,5 @@ Hence using retention time (RT) predictions from Prosit can be used to increase 
 
 (X-axis is the FDR, y-axis are PSMs)
 
-How to use this function is explained on the readme page. Please not that this function is not part of our original publication. If you need some support of it or have comments, please reach out to us. 
+How to add the retention time features to your MHC-validator analysis is explained on the readme page.
 

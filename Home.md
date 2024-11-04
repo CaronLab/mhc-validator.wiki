@@ -1,6 +1,6 @@
 ### MHC-validator
 
-MHC-validator is a machine learning software to rescore immunopeptidomics data aquired with mass spectrometers. Data input must be search engine results from a search engine such as [Comet](https://uwpr.github.io/Comet/). 
+MHC-validator is a machine learning software to rescore immunopeptidomics data aquired with mass spectrometers. Data input must be search engine results from a search engine such as [Comet](https://uwpr.github.io/Comet/) or similar. 
 MHC-validator learns from peptide spectrum features reported by the search engine, MHC binding affinities from [NetMHCpan4.1](https://services.healthtech.dtu.dk/services/NetMHCpan-4.1/) and [MHCflurry](https://github.com/openvax/mhcflurry) and peptide sequences to better assess whether a potential immunopeptide in your mass spectrometry run is present or not. 
 
 MHC-validator can be built into commonly used immunopeptidomics pipelines. If you implement MHC-validator into your immunopeptidomics pipeline, you can significantly boost the number of confidentially identified immunopeptides. Depending on the sample quality, we report 1.5 up to 10-fold more peptide spectrum matches (PSMs) with mhc-validator compared to the commonly used enhancing tools (Such as percolator, DeepRescore etc.). MHC-validator does not only boost the number of immunopeptides found, it is also highly specific in finding low abundant immunopeptides in your samples.

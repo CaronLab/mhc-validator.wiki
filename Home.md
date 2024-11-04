@@ -60,9 +60,10 @@ This feature is not part of the original publication but has been added due to f
 Prosit are added with the help of the Koina platform (https://koina.proteomicsdb.org/docs#post-/Prosit_2019_irt/infer) which can access the Prosit retention time prediction model (see: Prosit: proteome-wide prediction of peptide tandem mass spectra by deep learning.
 Gessulat, S., Schmidt, T., Zolg, D.P. et al. , Nat Methods 16, 509–518 (2019). https://doi.org/10.1038/s41592-019-0426-7).
 
-MHC-validator compares these predicted retention times to the observed retention times and calculates an estimated retention time error. This retention time error, or delta RT, is then added to the MHC-validator feature matrix to increase the rescoring performance of the MHC-validator model:
+MHC-validator compares these predicted retention times to the observed retention times and calculates an estimated retention time error. This retention time error, or delta RT, is then added to the MHC-validator feature matrix to increase the rescoring performance of the MHC-validator model.
 
 As can be seen below, the above mentioned delta RT is a good discriminator between decoy and target hits:
+
 ![histogram_rts](https://github.com/user-attachments/assets/e08017b1-9086-4858-a915-6981a15c0567)
 
 And in addition when plotting observed and predicted retention times of all observed peptide spectrum matches (PSMs) in a file, the PSMs that were identified at 1% FDR using the basic MHC-validator model correlate well, as expected:

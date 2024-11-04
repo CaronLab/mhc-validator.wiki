@@ -65,3 +65,11 @@ MHC-validator compares these predicted retention times to the observed retention
 As can be seen below, the above mentioned, delta RT is a good discriminator between decoy and target hits:
 ![histogram_rts](https://github.com/user-attachments/assets/e08017b1-9086-4858-a915-6981a15c0567)
 
+And in addition when plotting observed and predicted retention times of all observed PSMs in a file, the PSMs that were identified at 1% FDR using the basic MHC-validator model correlate well, as expected:
+[availabilities_pk.xlsx](https://github.com/user-attachments/files/17612831/availabilities_pk.xlsx)
+
+Hence using rention time predictions from Prosit can be used to increase the performance of MHC-validator. The performance increase by adding rention times to the MHC-validator model is in particular useful when the alleles in the sample are not known and only the basic MHC-validator model (NN+PE) can be used. The performance increase using RT can be seen in the ROC curves depicted below:
+![rt_rocs](https://github.com/user-attachments/assets/c7770bb0-7612-4315-9c0e-47790cdc67e3)
+
+How to use this function is explained on the readme page. Please not that this function is not part of our original publication. If you need some support of it or have comments, please reach out to us. 
+
